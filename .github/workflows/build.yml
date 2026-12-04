@@ -12,40 +12,12 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-windows:
-    name: Build Windows (2.2091)
-    runs-on: windows-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Geode CLI
-        uses: geode-sdk/setup-geode@v2
-
-      - name: Build for Windows
-        run: geode build --platform win --release
-
-      - name: Upload Windows .geode artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: PulseGD-windows
-          path: build/release/*.geode
-
-  build-android:
-    name: Build Android 64-bit (2.2091)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Geode CLI
-        uses: geode-sdk/setup-geode@v2
-
-      - name: Build for Android 64
-        run: geode build --platform android64 --release
-
-      - name: Upload Android .geode artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: PulseGD-android64
-          path: build/release/*.geode 
+  build:
+    name: Build Geode Mod (2.2091)
+    uses: geode-sdk/build-geode-mod@v5
+    with:
+      windows: true
+      android64: true
+      android32: true
+      macos: false
+      ios: false
