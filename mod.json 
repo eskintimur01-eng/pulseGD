@@ -1,0 +1,54 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091",
+        "android64": "2.2091",
+        "android32": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
+    "id": "limin.pulsegd",
+    "name": "PulseGD",
+    "version": "v1.0.0",
+    "developer": "Limin",
+    "description": "Точный трекер попыток, таймер трая и чистый режим съёмки для Geometry Dash.",
+    "dependencies": {
+        "geode.node-ids": ">=v1.24.1"
+    },
+    "settings": {
+        "show-hud": {
+            "type": "bool",
+            "name": "Показывать HUD PulseGD",
+            "description": "Отображает компактную плашку с попыткой, временем трая и точным процентом в уровне.",
+            "default": true
+        },
+        "clean-mode": {
+            "type": "bool",
+            "name": "Чистый режим (для записи)",
+            "description": "Скрывает стандартные элементы интерфейса через Node IDs для чистых видео и тизеров.",
+            "default": false
+        },
+        "hud-opacity": {
+            "type": "int",
+            "name": "Прозрачность фона HUD",
+            "description": "Плотность тёмной подложки под текстом (от 40 до 240).",
+            "default": 170,
+            "min": 40,
+            "max": 240,
+            "control": {
+                "slider": true
+            }
+        },
+        "hud-scale": {
+            "type": "float",
+            "name": "Масштаб HUD",
+            "description": "Размер плашки PulseGD в верхнем левом углу.",
+            "default": 0.75,
+            "min": 0.5,
+            "max": 1.15,
+            "control": {
+                "slider": true
+            }
+        }
+    }
+}
