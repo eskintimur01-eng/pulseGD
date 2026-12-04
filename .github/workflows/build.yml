@@ -19,11 +19,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check project files
+      - name: Install Geode CLI
         run: |
-          ls -la
-          if [ -f mod.json ]; then
-            cat mod.json
-          else
-            echo "mod.json not found in root!"
-          fi 
+          curl -sL https://github.com/geode-sdk/cli/releases/latest/download/geode-cli-linux-x64.zip -o geode.zip
+          unzip -q geode.zip -d /usr/local/bin/
+          chmod +x /usr/local/bin/geode
+          geode --version
+
+      - name: Build for Android 64-bit
+        run: geode build --platform android64 --release
+
+      - name: Upload .geode artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PulseGD-android64
+          path: build/release/*.geode
