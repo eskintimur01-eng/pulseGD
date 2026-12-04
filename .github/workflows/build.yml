@@ -1,0 +1,19 @@
+name: Build PulseGD
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Geode Mod (2.2091)
+    uses: geode-sdk/build-geode-mod@v5
+    with:
+      windows: true
+      android64: true
+      android32: true
+      macos: false
+      ios: false
