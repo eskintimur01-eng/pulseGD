@@ -22,4 +22,8 @@ jobs:
       - name: Check project files
         run: |
           ls -la
-          cat mod.json 
+          if [ -f mod.json ]; then
+            cat mod.json
+          else
+            echo "mod.json not found in root!"
+          fi 
