@@ -11,26 +11,15 @@ on:
       - master
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
-    name: Build Geode Mod (2.2091)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install Geode CLI
-        run: |
-          curl -sL https://github.com/geode-sdk/cli/releases/latest/download/geode-cli-linux-x64.zip -o geode.zip
-          unzip -q geode.zip -d /usr/local/bin/
-          chmod +x /usr/local/bin/geode
-          geode --version
-
-      - name: Build for Android 64-bit
-        run: geode build --platform android64 --release
-
-      - name: Upload .geode artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: PulseGD-android64
-          path: build/release/*.geode
+    name: Build Geode Mod
+    uses: geode-sdk/build-geode-mod@v5
+    with:
+      platforms: |
+        win
+        android64
+        android32
