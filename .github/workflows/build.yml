@@ -12,7 +12,11 @@ permissions:
 
 jobs:
   build:
-    name: Build Geode Mod
+    name: Build (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ win, android64, android32 ]
     uses: geode-sdk/build-geode-mod@v5
     with:
-      platforms: "win,android64,android32"
+      platform: ${{ matrix.platform }}
