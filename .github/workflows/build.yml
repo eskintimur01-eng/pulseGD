@@ -2,13 +2,9 @@ name: Build PulseGD
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [ main, master ]
   pull_request:
-    branches:
-      - main
-      - master
+    branches: [ main, master ]
   workflow_dispatch:
 
 permissions:
@@ -19,7 +15,4 @@ jobs:
     name: Build Geode Mod
     uses: geode-sdk/build-geode-mod@v5
     with:
-      platforms: |
-        win
-        android64
-        android32
+      platforms: "win,android64,android32"
